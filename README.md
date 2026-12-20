@@ -42,7 +42,7 @@ DiffForge_Studio/
     ├── patcher.js      # Non-destructive auto-fix patch builder
     ├── diffEngine.js   # LCS line-by-line diff engine
     └── pages.js        # Page controllers & history import/filter logic
-'''
+
 
 ## Tech Stack
 
