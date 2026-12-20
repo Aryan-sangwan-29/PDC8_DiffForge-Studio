@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiffForge Studio — Inspector</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <header class="topBar">
+    <div class="brandBox"><div class="brandMark">DF</div><strong>DiffForge Studio</strong></div>
+    <nav class="navGroup">
+      <a class="navLink" href="studio.html">Studio</a>
+      <a class="navLink" href="compare.html">Compare</a>
+      <a class="navLink active" href="inspector.html">Inspector</a>
+      <a class="navLink" href="history.html">History</a>
+      <button id="themeToggleBtn" class="btnGhost" onclick="toggleThemeMode()">Light Mode</button>
+      <button class="btnGhost" onclick="logoutUser()">Logout</button>
+    </nav>
+  </header>
+  <main class="pageWrap">
+    <div class="heroRow">
+      <div><h1 class="heroTitle">Pattern &amp; Logic Inspector</h1><p class="heroSub" id="insSuggestion">Paste code and click Scan Code.</p></div>
+      <button id="insScanBtn" class="btnPrimary">Scan Code</button>
+    </div>
+    <section class="panelCard"><textarea id="insCode" class="codeArea"></textarea></section>
+    <section class="panelCard"><div class="panelHeader"><h2 class="panelTitle">Diagnostics</h2></div><div id="insFindings"></div></section>
+  </main>
+  <script src="js/theme.js"></script>
+  <script src="js/detector.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    requireAuth();
+    const area = document.getElementById("insCode");
+    document.getElementById("insScanBtn").addEventListener("click", () => {
+      const res = CodeAnalyzer.analyze(area.value, "auto");
+      const det = res.detected || { label: "Unknown", confidence: 0 };
+      document.getElementById("insSuggestion").textContent = `Suggested Language: ${det.label} (${det.confidence}%)`;
+      DiffPages.renderFindings("insFindings", res.findings || []);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiffForge Studio — Compare</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <header class="topBar">
+    <div class="brandBox"><div class="brandMark">DF</div><strong>DiffForge Studio</strong></div>
+    <nav class="navGroup">
+      <a class="navLink" href="studio.html">Studio</a>
+      <a class="navLink active" href="compare.html">Compare</a>
+      <a class="navLink" href="inspector.html">Inspector</a>
+      <a class="navLink" href="history.html">History</a>
+      <button id="themeToggleBtn" class="btnGhost" onclick="toggleThemeMode()">Light Mode</button>
+      <button class="btnGhost" onclick="logoutUser()">Logout</button>
+    </nav>
+  </header>
+  <main class="pageWrap">
+    <div class="heroRow">
+      <h1 class="heroTitle">Multi-Language Diff Comparator</h1>
+      <button id="cmpRunBtn" class="btnPrimary">Compare Now</button>
+    </div>
+    <div class="gridTwo">
+      <section class="panelCard"><div class="panelHeader"><h2 class="panelTitle">Left Source</h2></div><textarea id="cmpLeft" class="codeArea"></textarea></section>
+      <section class="panelCard"><div class="panelHeader"><h2 class="panelTitle">Right Source</h2></div><textarea id="cmpRight" class="codeArea"></textarea></section>
+    </div>
+    <section class="panelCard"><div class="panelHeader"><h2 class="panelTitle">Unified Diff</h2><span id="cmpStats" class="heroSub"></span></div><div id="cmpOut" class="diffTable"></div></section>
+  </main>
+  <script src="js/theme.js"></script>
+  <script src="js/diffEngine.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    requireAuth();
+    const l = document.getElementById("cmpLeft");
+    const r = document.getElementById("cmpRight");
+    document.getElementById("cmpRunBtn").addEventListener("click", () => {
+      DiffPages.renderDiff("cmpOut", "cmpStats", DiffEngine.diffLines(l.value, r.value, { trimEnd: true }));
+    });
+  </script>
+</body>
+</html>

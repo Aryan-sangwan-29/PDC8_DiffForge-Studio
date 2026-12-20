@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiffForge Studio — History</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <header class="topBar">
+    <div class="brandBox"><div class="brandMark">DF</div><strong>DiffForge Studio</strong></div>
+    <nav class="navGroup">
+      <a class="navLink" href="studio.html">Studio</a>
+      <a class="navLink" href="compare.html">Compare</a>
+      <a class="navLink" href="inspector.html">Inspector</a>
+      <a class="navLink active" href="history.html">History</a>
+      <button id="themeToggleBtn" class="btnGhost" onclick="toggleThemeMode()">Light Mode</button>
+      <button class="btnGhost" onclick="logoutUser()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="pageWrap">
+    <div class="heroRow">
+      <div>
+        <h1 class="heroTitle">Saved Audit History</h1>
+        <p id="historyCount" class="heroSub">0 records</p>
+      </div>
+      <div class="checkRow">
+        <input id="importJsonInput" class="hiddenFile" type="file" accept=".json,application/json" />
+        <button id="importJsonBtn" class="btnGhost">Import JSON</button>
+        <button id="exportJsonBtn" class="btnGhost">Export JSON</button>
+        <button id="clearHistoryBtn" class="btnGhost">Clear History</button>
+      </div>
+    </div>
+
+    <section class="panelCard">
+      <div class="filterBar">
+        <input id="historySearch" class="inputBox searchBox" type="text" placeholder="Search ID, preview, or language..." />
+        <select id="languageFilter" class="selectBox">
+          <option value="all">All Languages</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="TypeScript">TypeScript</option>
+          <option value="Python">Python</option>
+          <option value="HTML">HTML</option>
+          <option value="JSON">JSON</option>
+          <option value="SQL">SQL</option>
+        </select>
+        <select id="levelFilter" class="selectBox">
+          <option value="all">All Levels</option>
+          <option value="Pro">Pro</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Beginner">Beginner</option>
+          <option value="errorsOnly">Errors Only</option>
+        </select>
+        <button id="applyFilterBtn" class="btnPrimary">Filter</button>
+        <button id="resetFilterBtn" class="btnGhost">Reset</button>
+      </div>
+    </section>
+
+    <section class="panelCard">
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    requireAuth();
+    DiffPages.initHistory();
+  </script>
+</body>
+</html>
