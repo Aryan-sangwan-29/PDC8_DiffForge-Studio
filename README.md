@@ -7,7 +7,6 @@ Built with separated HTML, CSS, and JavaScript modules — no frameworks, no bui
 ## Live Demo
 
 - **Vercel URL**: Add your deployed project URL here after the first build.
-- **Repository**: `https://github.com/Aryan-sangwan-29/PDC8_DiffForge-Studio`
 
 ## Features
 
