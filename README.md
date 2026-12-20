@@ -6,8 +6,7 @@ Built with separated HTML, CSS, and JavaScript modules — no frameworks, no bui
 
 ## Live Demo
 
-- **Vercel URL**: Add your deployed project URL here after the first build.
-
+- **Vercel URL**: https://pdc8diffforgestudio.vercel.app
 ## Features
 
 - **Workspace Sign In (`index.html`)**: Entry gate with session persistence (`localStorage`) and a global Light/Dark theme toggle.
